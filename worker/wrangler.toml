@@ -15,4 +15,4 @@ SITE_DAILY = "200"
 [[d1_databases]]
 binding = "CARDS"
 database_name = "wenming-cards"
-database_id = "b8287a10-3487-495f-95de-730ffde55941"
+database_id = "2e53a380-d060-4066-8eff-2bd4768498c1"
