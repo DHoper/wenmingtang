@@ -1,5 +1,5 @@
 """產生分享用的靜態頁與預覽圖。
-用法：python tools/build_share_pages.py https://dhoper.github.io/wenmingtang/
+用法：python tools/build_share_pages.py https://naming.protogonosstudio.com/
 - site/og/home.jpg、site/og/g1.jpg～g5.jpg：1200×630預覽圖，用瀏覽器canvas以網站素材畫，需本機伺服器127.0.0.1:8765在跑
 - site/r/1.html～5.html：每個評等一頁，OG寫死；人打開會帶著#後面的資料轉回首頁
 - site/index.html：OG標籤，絕對網址

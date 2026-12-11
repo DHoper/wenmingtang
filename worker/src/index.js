@@ -9,7 +9,7 @@ import { messagesFor, cleanQuestion, LIMITS } from "../../site/js/ai-prompt.js";
 
 // 提示詞：每 5 分鐘到網站抓一次 js/ai-prompt.js，取出裡面的人設與規矩；改提示詞只要推上 GitHub，不必重新部署。
 // 抓不到或格式不對，就用部署時打包進來的那一份。
-const PROMPT_URL = "https://dhoper.github.io/wenmingtang/js/ai-prompt.js", PROMPT_KEYS = ["PERSONA", "RULES", "BOUNDS", "FORMAT", "FORMAT_READING"];
+const PROMPT_URL = "https://naming.protogonosstudio.com/js/ai-prompt.js", PROMPT_KEYS = ["PERSONA", "RULES", "BOUNDS", "FORMAT", "FORMAT_READING"];
 let promptCache = { t: 0, parts: null };
 async function promptParts(env) {
   if (promptCache.parts && Date.now() - promptCache.t < 300e3) return promptCache.parts;
@@ -22,8 +22,8 @@ async function promptParts(env) {
   return promptCache.parts;
 }
 
-const DEFAULT_ORIGINS = "https://gxgemini777.github.io,https://dhoper.github.io,http://127.0.0.1:8765,http://localhost:8765";
-const SITE_PATH = "/wenmingtang/";
+const DEFAULT_ORIGINS = "https://naming.protogonosstudio.com,https://gxgemini777.github.io,https://dhoper.github.io,http://127.0.0.1:8765,http://localhost:8765";
+const SITE_PATH = "/";
 const burst = new Map(); // 短時間連發的保護（同一個 isolate 內）
 
 function json(obj, status, headers) {
@@ -93,7 +93,7 @@ async function saveCard(req, env, cors, allowed) {
 const fresh = () => Date.now() - CARD_DAYS * 86400e3;
 async function showCard(id, env, origin) {
   const row = env.CARDS && /^[A-Za-z0-9]{6,16}$/.test(id) ? await env.CARDS.prepare("SELECT title, descr, target FROM cards WHERE id = ? AND created > ?").bind(id, fresh()).first() : null;
-  if (!row) return Response.redirect("https://dhoper.github.io" + SITE_PATH, 302);
+  if (!row) return Response.redirect("https://naming.protogonosstudio.com" + SITE_PATH, 302);
   const img = `${origin}/c/${id}.jpg`, self = `${origin}/s/${id}`;
   const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(row.title)}</title><meta name="description" content="${esc(row.descr)}">
